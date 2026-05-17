@@ -6,9 +6,9 @@ class EstateProperty(models.Model):
 
     name = fields.Char(string="Title", required=True)
     postcode = fields.Char()
-    date_availability = fields.Date()
+    date_availability = fields.Date(copy=False)
     expected_price = fields.Float()
-    selling_price = fields.Float()
+    selling_price = fields.Float(readonly=True, copy=False)
     bedrooms = fields.Integer()
     living_area = fields.Integer()
     facades = fields.Integer()
@@ -23,3 +23,12 @@ class EstateProperty(models.Model):
             ('west', 'West'),
         ]
     )
+    state = fields.Selection([
+        ('new', 'New'),
+        ('offer_received', 'Offer Received'),
+        ('offer_accepted', 'Offer Accepted'),
+        ('sold', 'Sold'),
+        ('cancelled', 'Cancelled'),
+    ], string='Status', required=True, copy=False, default='new')
+
+    active = fields.Boolean(default=False)
